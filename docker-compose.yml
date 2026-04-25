@@ -1,0 +1,18 @@
+services:
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+    depends_on:
+      - cache
+    networks:
+      - backend
+  cache:
+    image: redis:7-alpine
+    restart: unless-stopped
+    networks:
+      - backend
+
+networks:
+  backend:  
